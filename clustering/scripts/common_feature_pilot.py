@@ -14,7 +14,7 @@ from sklearn.metrics import (
     calinski_harabasz_score
 )
 
-ROOT = Path.home() / "Desktop" / "CENG464_Project"
+ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "clustering" / "scripts"))
 
 from preprocess import load_inputs, build_preprocessor, cv_splits

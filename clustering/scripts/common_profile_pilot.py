@@ -10,7 +10,7 @@ from sklearn.cluster import KMeans
 from sklearn.mixture import GaussianMixture
 from sklearn.metrics import adjusted_rand_score
 
-ROOT = Path.home() / "Desktop" / "CENG464_Project"
+ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "clustering" / "scripts"))
 
 from preprocess import load_inputs, build_preprocessor, cv_splits

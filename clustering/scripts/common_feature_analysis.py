@@ -3,7 +3,7 @@ from pathlib import Path
 import sys
 import pandas as pd
 
-ROOT = Path.home() / "Desktop" / "CENG464_Project"
+ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "clustering" / "scripts"))
 
 from preprocess import load_inputs

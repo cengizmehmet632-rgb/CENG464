@@ -2,7 +2,7 @@
 from pathlib import Path
 import pandas as pd
 
-ROOT = Path.home() / "Desktop" / "CENG464_Project"
+ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data"
 
 clean = pd.read_csv(DATA / "nsch_clean_v2.csv")
