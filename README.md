@@ -1,8 +1,8 @@
 # Clustering Analysis — NSCH Flourishing Project
 
-## Overview
+## 1. Overview
 
-This module performs unsupervised clustering analysis on the NSCH 2023 dataset to investigate whether meaningful groups of observations can be identified.
+This project performs unsupervised clustering analysis on the 2023 National Survey of Children's Health (NSCH) dataset.
 
 Three clustering algorithms are evaluated:
 
@@ -12,9 +12,9 @@ Three clustering algorithms are evaluated:
 
 The experiments use five predefined folds and evaluate cluster counts from 2 to 10.
 
-## Dataset
+## 2. Dataset
 
-The cleaned dataset is located in `data/`.
+The cleaned dataset must be placed in the `data/` directory.
 
 Required files:
 
@@ -26,14 +26,13 @@ After duplicate removal, the dataset contains 1,978 observations.
 
 The clustering baseline uses 401 common features. The target variable (`flourishing_all4`) and respondent identifier (`child_id`) are excluded from clustering. `FORMTYPE` is also excluded to reduce survey-form-related clustering effects.
 
-## Project Structure
+**Note:** Dataset files are not included in the Git repository. They must be supplied separately.
+
+## 3. Project Structure
 
 ```text
 CENG464_Project/
 ├── data/
-│   ├── nsch_clean_v2.csv
-│   ├── folds.csv
-│   └── variable_audit.csv
 ├── clustering/
 │   ├── scripts/
 │   ├── results/
@@ -43,12 +42,14 @@ CENG464_Project/
 │   └── logs/
 ├── literature/
 ├── report/
-└── presentation/
+├── presentation/
+├── README.md
+└── requirements.txt
 ```
 
-## Requirements
+## 4. Requirements and Installation
 
-The experiments were developed using Python and the following packages:
+The project uses Python and the following packages:
 
 - NumPy
 - pandas
@@ -56,13 +57,13 @@ The experiments were developed using Python and the following packages:
 - scikit-learn
 - Matplotlib
 
-Install dependencies using:
+Install the pinned package versions with:
 
 ```bash
-python -m pip install numpy pandas scipy scikit-learn matplotlib
+python -m pip install -r requirements.txt
 ```
 
-## Preprocessing
+## 5. Preprocessing
 
 Preprocessing is performed separately within each training fold.
 
@@ -73,7 +74,7 @@ Preprocessing is performed separately within each training fold.
 
 The target variable is used only for post-clustering descriptive profiling.
 
-## Algorithms and Experimental Settings
+## 6. Algorithms and Experimental Settings
 
 ### K-Means
 
@@ -95,7 +96,7 @@ The target variable is used only for post-clustering descriptive profiling.
 - Random state: 42
 - Regularization: 1e-5
 
-## Evaluation Metrics
+## 7. Evaluation Metrics
 
 The following metrics are calculated:
 
@@ -106,13 +107,15 @@ The following metrics are calculated:
 - GMM AIC and BIC
 - Adjusted Rand Index (ARI) for comparing algorithm assignments
 
-The internal clustering metrics are evaluated on each training partition. The five-fold procedure is used to examine the consistency of internal results, not held-out predictive performance.
+Internal clustering metrics are evaluated on each training partition. The five-fold procedure examines the consistency of internal results, not held-out predictive performance.
 
-## Main Outputs
+## 8. Main Outputs
+
+All output paths below are relative to `clustering/`.
 
 ### Fold Metrics
 
-Located in `results/fold_metrics/`:
+Located in `clustering/results/fold_metrics/`:
 
 - `full_fold_metrics.csv`
 - `clustering_summary.csv`
@@ -121,7 +124,7 @@ Located in `results/fold_metrics/`:
 
 ### Cluster Profiles
 
-Located in `results/cluster_profiles/`:
+Located in `clustering/results/cluster_profiles/`:
 
 - Cluster-level flourishing profiles
 - Feature-cluster associations
@@ -129,7 +132,7 @@ Located in `results/cluster_profiles/`:
 
 ### Figures
 
-Located in `results/figures/`:
+Located in `clustering/results/figures/`:
 
 - `silhouette_comparison.png`
 - `davies_bouldin_comparison.png`
@@ -137,7 +140,7 @@ Located in `results/figures/`:
 - `kmeans_elbow.png`
 - `gmm_information_criteria.png`
 
-## Running the Main Experiment
+## 9. Running the Main Experiment
 
 From the project root, run:
 
@@ -145,12 +148,24 @@ From the project root, run:
 python clustering/scripts/run_full_clustering.py
 ```
 
-The dataset and metadata paths must be configured consistently with the project directory. See `preprocess.py` and `run_full_clustering.py` for the implementation details.
+The script determines the project root from its own file location.
 
-## Interpretation Notes
+The required dataset and metadata files must be available in `data/`.
+
+## 10. Interpretation Notes
 
 Internal clustering metrics do not establish that clusters represent meaningful real-world categories.
 
-The target variable is excluded from clustering and is used only after clustering to describe flourishing rates. Feature associations are descriptive and should not be interpreted as causal relationships.
+The target variable is excluded from clustering and is used only after clustering to describe flourishing rates.
 
-The baseline feature-set experiment is separate from the reduced-feature comparison. Results from additional feature-selection methods should be incorporated when those feature sets become available.
+Feature associations are descriptive and should not be interpreted as causal relationships.
+
+The baseline feature-set experiment is separate from the reduced-feature comparison. Results from additional feature-selection methods will be incorporated when those feature sets become available.
+
+## 11. Reproducibility
+
+- Fixed random seeds are used where applicable.
+- Package versions are specified in `requirements.txt`.
+- Preprocessing is fitted separately within each training fold.
+- The target variable is excluded from clustering features.
+- Dataset files are maintained separately from the Git repository.

@@ -17,7 +17,7 @@ from sklearn.metrics import (
     adjusted_rand_score
 )
 
-ROOT = Path.home() / "Desktop" / "CENG464_Project"
+ROOT = Path(__file__).resolve().parents[2]
 SCRIPT_DIR = ROOT / "clustering" / "scripts"
 RESULTS = ROOT / "clustering" / "results"
 
