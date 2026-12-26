@@ -75,8 +75,8 @@ This design provides a consistent framework for examining the robustness of inte
 
 ## 2.7. Prevention of Target Leakage
 
-The target variable `flourishing_all4` is excluded from all clustering input matrices.
+The target variable `flourishing_all4` is never directly included in the clustering input matrices. In the full-feature experiment, it is not used during feature selection or clustering. In the reduced-feature experiments, MI, L1-LR, and RF use the target labels from the corresponding training fold to select predictors; the selected predictors, not the target itself, are passed to the clustering algorithms. These reduced-feature experiments are therefore target-guided rather than fully target-independent.
 
 The respondent identifier `child_id` and survey form identifier `FORMTYPE` are also excluded.
 
-The flourishing outcome is introduced only after cluster assignments have been obtained, allowing the study to compare outcome distributions across clusters without using the outcome to construct them.
+The flourishing outcome is also used for post-clustering profiling. Because reduced-feature selection uses training-fold target labels, its cluster profiles must be interpreted with this target-guided design in mind.

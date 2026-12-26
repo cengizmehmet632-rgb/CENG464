@@ -8,7 +8,7 @@ The primary objective of this study is to compare three clustering algorithms: K
 
 A key methodological consideration is the structure of the survey data. Different questionnaire forms and routing rules may introduce systematic missingness across variables. Such patterns can cause clustering algorithms to identify differences in questionnaire structure rather than meaningful similarities between respondents. To reduce this risk, the study examines feature availability across survey forms and uses a common subset of features. The survey form identifier is excluded from the clustering input.
 
-The clustering process is conducted without using the target outcome, `flourishing_all4`, as an input feature. This separation is important because the purpose of the analysis is to discover structures independently of the outcome being investigated. After clustering, the flourishing outcome is used only to profile and interpret the resulting groups.
+The target outcome, `flourishing_all4`, is never directly included as a feature in the clustering input matrix. However, the study uses two different feature-selection settings. The full-feature experiment is target-independent, whereas the reduced-feature experiments use target-guided feature selection methods (MI, L1-LR, and RF) within each training fold. Consequently, the reduced-feature clustering results are not fully target-independent. The flourishing outcome is also used for post-clustering profiling and interpretation.
 
 The study also investigates the stability and consistency of clustering results across predefined folds and compares the agreement between different algorithms. Internal validation metrics are used to evaluate cluster compactness and separation.
 
