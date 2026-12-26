@@ -7,3 +7,7 @@ venv/
 Thumbs.db
 data/*.csv
 clustering/scripts/path_backup/
+
+README_pre_final_update.md
+clustering/results_before_age_fix_20261224_214716/
+clustering/scripts/run_reduced_clustering_pre_ari_fix_backup.py
