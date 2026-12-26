@@ -37,24 +37,25 @@ The full-feature baseline uses 401 common features. The target variable (`flouri
 
 ```text
 CENG464_Project/
-├── data/
-├── clustering/
-│   ├── scripts/
-│   ├── results/
-│   │   ├── fold_metrics/
-│   │   ├── cluster_profiles/
-│   │   └── figures/
-│   ├── results_age_corrected/
-│   ├── results_before_age_fix_20261224_214716/
-│   ├── results_reduced/
-│   │   ├── fold_metrics/
-│   │   └── cluster_profiles/
-│   └── logs/
-├── literature/
-├── report/
-├── presentation/
-├── README.md
-└── requirements.txt
+|-- data/                         # Dataset and metadata (provided separately)
+|-- clustering/
+|   |-- archive/
+|   |   |-- pilot/                # Historical pilot scripts and outputs
+|   |-- logs/
+|   |-- results/                  # Full-feature baseline
+|   |   |-- fold_metrics/
+|   |   |-- cluster_profiles/
+|   |   |-- figures/
+|   |-- results_age_corrected/    # Age-corrected baseline
+|   |-- results_reduced/          # Reduced-feature experiments
+|   |   |-- fold_metrics/
+|   |   |-- cluster_profiles/
+|   |-- scripts/                  # Main experiment and analysis scripts
+|-- literature/
+|-- report/
+|-- presentation/
+|-- README.md
+|-- requirements.txt
 ```
 
 ## 4. Requirements and Installation
@@ -167,7 +168,7 @@ Located in `results_reduced/`:
 - `fold_metrics/`: reduced clustering metrics, ARI results, feature-set audit, and full-versus-reduced comparisons.
 - `cluster_profiles/`: reduced-feature cluster profiles.
 
-The `results_before_age_fix_20261224_214716/` directory preserves the earlier baseline outputs for comparison and reproducibility.
+Historical pilot scripts and their outputs are preserved under `archive/pilot/` and are not part of the main experiment workflow. A pre-correction baseline backup may be retained locally under `results_before_age_fix_20261224_214716/`; this backup is excluded from the Git repository.
 
 ## 10. Running the Experiments
 
@@ -212,4 +213,4 @@ A higher internal clustering score does not necessarily imply stronger separatio
 - Preprocessing is fitted separately within each training fold.
 - Feature selection is performed within training folds.
 - Dataset files are maintained separately from the Git repository.
-- Earlier baseline outputs are retained for comparison.
+- Historical pilot scripts and outputs are retained under `clustering/archive/pilot/`.
