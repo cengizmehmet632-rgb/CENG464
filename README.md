@@ -2,7 +2,7 @@
 
 ## 1. Overview
 
-This project performs unsupervised clustering analysis on the 2023 National Survey of Children's Health (NSCH) dataset.
+This project investigates clustering structures in the 2023 National Survey of Children's Health (NSCH) dataset and examines how feature selection affects cluster quality and the distribution of child flourishing outcomes.
 
 Three clustering algorithms are evaluated:
 
@@ -11,6 +11,11 @@ Three clustering algorithms are evaluated:
 - Gaussian Mixture Model (GMM)
 
 The experiments use five predefined folds and evaluate cluster counts from 2 to 10.
+
+Two main feature strategies are investigated:
+
+- **Full-feature baseline:** clustering using 401 common features.
+- **Reduced-feature experiments:** clustering using feature subsets selected by Mutual Information (MI), L1-regularized Logistic Regression, and Random Forest, with requested subset sizes of 10, 25, 50, and 100.
 
 ## 2. Dataset
 
@@ -24,7 +29,7 @@ Required files:
 
 After duplicate removal, the dataset contains 1,978 observations.
 
-The clustering baseline uses 401 common features. The target variable (`flourishing_all4`) and respondent identifier (`child_id`) are excluded from clustering. `FORMTYPE` is also excluded to reduce survey-form-related clustering effects.
+The full-feature baseline uses 401 common features. The target variable (`flourishing_all4`), respondent identifier (`child_id`), and survey form variable (`FORMTYPE`) are excluded from clustering.
 
 **Note:** Dataset files are not included in the Git repository. They must be supplied separately.
 
@@ -39,6 +44,11 @@ CENG464_Project/
 │   │   ├── fold_metrics/
 │   │   ├── cluster_profiles/
 │   │   └── figures/
+│   ├── results_age_corrected/
+│   ├── results_before_age_fix_20261224_214716/
+│   ├── results_reduced/
+│   │   ├── fold_metrics/
+│   │   └── cluster_profiles/
 │   └── logs/
 ├── literature/
 ├── report/
@@ -72,9 +82,27 @@ Preprocessing is performed separately within each training fold.
 - Rare categories are handled using a minimum frequency of 10.
 - Unknown categories are handled by the encoder.
 
-The target variable is used only for post-clustering descriptive profiling.
+Age-related special missing-value codes are corrected before clustering, and missingness indicators are retained where appropriate.
 
-## 6. Algorithms and Experimental Settings
+All preprocessing transformations are fitted on the training partition.
+
+## 6. Feature Selection and Experimental Design
+
+The full-feature baseline uses 401 common features after excluding `FORMTYPE`, `flourishing_all4`, and `child_id`.
+
+The reduced-feature experiments evaluate three feature-selection approaches:
+
+- Mutual Information (MI)
+- L1-regularized Logistic Regression
+- Random Forest
+
+Requested feature subset sizes are 10, 25, 50, and 100.
+
+Feature selection is performed independently within each training fold. These selection methods use the training-fold target (`flourishing_all4`) to rank or select features.
+
+**Important methodological distinction:** The clustering algorithms do not receive the target variable as an input. However, reduced-feature selection is target-guided because it uses training-fold target labels. Therefore, reduced-feature clustering should not be interpreted as entirely target-independent unsupervised discovery.
+
+## 7. Algorithms and Experimental Settings
 
 ### K-Means
 
@@ -96,7 +124,7 @@ The target variable is used only for post-clustering descriptive profiling.
 - Random state: 42
 - Regularization: 1e-5
 
-## 7. Evaluation Metrics
+## 8. Evaluation Metrics
 
 The following metrics are calculated:
 
@@ -107,65 +135,81 @@ The following metrics are calculated:
 - GMM AIC and BIC
 - Adjusted Rand Index (ARI) for comparing algorithm assignments
 
-Internal clustering metrics are evaluated on each training partition. The five-fold procedure examines the consistency of internal results, not held-out predictive performance.
+Internal clustering metrics are evaluated on training partitions. The five-fold procedure examines the consistency of internal results, not held-out predictive performance.
 
-## 8. Main Outputs
+ARI measures agreement between clustering algorithms; it does not measure agreement with the flourishing target.
+
+## 9. Main Outputs
 
 All output paths below are relative to `clustering/`.
 
-### Fold Metrics
+### Full-feature baseline
 
-Located in `clustering/results/fold_metrics/`:
+Located in `results/`:
 
-- `full_fold_metrics.csv`
-- `clustering_summary.csv`
-- `algorithm_ari.csv`
-- `algorithm_ari_summary.csv`
+- `fold_metrics/`: fold-level metrics and algorithm agreement.
+- `cluster_profiles/`: cluster profiles, feature associations, and missingness diagnostics.
+- `figures/`: internal metric comparison plots.
 
-### Cluster Profiles
+### Age-corrected baseline
 
-Located in `clustering/results/cluster_profiles/`:
+Located in `results_age_corrected/`:
 
-- Cluster-level flourishing profiles
-- Feature-cluster associations
-- Feature and missingness diagnostics
+- Fold-level clustering metrics.
+- Cluster profiles.
+- Algorithm agreement summaries.
+- Updated diagnostic figures.
 
-### Figures
+### Reduced-feature experiments
 
-Located in `clustering/results/figures/`:
+Located in `results_reduced/`:
 
-- `silhouette_comparison.png`
-- `davies_bouldin_comparison.png`
-- `calinski_harabasz_comparison.png`
-- `kmeans_elbow.png`
-- `gmm_information_criteria.png`
+- `fold_metrics/`: reduced clustering metrics, ARI results, feature-set audit, and full-versus-reduced comparisons.
+- `cluster_profiles/`: reduced-feature cluster profiles.
 
-## 9. Running the Main Experiment
+The `results_before_age_fix_20261224_214716/` directory preserves the earlier baseline outputs for comparison and reproducibility.
 
-From the project root, run:
+## 10. Running the Experiments
+
+Run commands from the project root.
+
+Full-feature baseline:
 
 ```bash
 python clustering/scripts/run_full_clustering.py
 ```
 
-The script determines the project root from its own file location.
+Age-corrected baseline:
 
-The required dataset and metadata files must be available in `data/`.
+```bash
+python clustering/scripts/run_age_corrected_clustering.py
+```
 
-## 10. Interpretation Notes
+Reduced-feature experiments:
+
+```bash
+python clustering/scripts/run_reduced_clustering.py
+```
+
+The scripts determine the project root from their own file location. Required dataset and metadata files must be available in `data/`.
+
+## 11. Interpretation Notes
 
 Internal clustering metrics do not establish that clusters represent meaningful real-world categories.
 
-The target variable is excluded from clustering and is used only after clustering to describe flourishing rates.
+The full-feature baseline excludes the target from clustering and uses it only for post-clustering descriptive profiling.
+
+In reduced-feature experiments, target labels are used during feature selection within each training fold. Consequently, differences in flourishing rates between reduced-feature clusters are descriptive and must be interpreted in light of this target-guided selection process.
 
 Feature associations are descriptive and should not be interpreted as causal relationships.
 
-The baseline feature-set experiment is separate from the reduced-feature comparison. Results from additional feature-selection methods will be incorporated when those feature sets become available.
+A higher internal clustering score does not necessarily imply stronger separation in the flourishing outcome. Geometric cluster quality and target-outcome separation are distinct aspects of the analysis.
 
-## 11. Reproducibility
+## 12. Reproducibility
 
 - Fixed random seeds are used where applicable.
 - Package versions are specified in `requirements.txt`.
 - Preprocessing is fitted separately within each training fold.
-- The target variable is excluded from clustering features.
+- Feature selection is performed within training folds.
 - Dataset files are maintained separately from the Git repository.
+- Earlier baseline outputs are retained for comparison.

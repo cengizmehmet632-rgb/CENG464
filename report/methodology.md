@@ -8,7 +8,7 @@ This study compares three unsupervised clustering algorithms on the NSCH dataset
 2. Agglomerative Hierarchical Clustering using Ward linkage
 3. Gaussian Mixture Models (GMM)
 
-All algorithms are evaluated using the same 401-feature common subset. The number of clusters is varied from 2 to 10 to examine how the selected cluster count affects the resulting partitions.
+The full-feature experiment evaluates all three algorithms using the same 401-feature common subset. In the reduced-feature experiments, feature subsets selected by Mutual Information (MI), L1-regularized Logistic Regression (L1-LR), and Random Forest (RF) are used instead. For each selection method, subsets containing 10, 25, 50, and 100 features are evaluated. The number of clusters is varied from 2 to 10 in both experimental settings.
 
 The experiments are conducted independently on five predefined training folds. This makes it possible to examine whether the internal clustering results remain relatively consistent across different training subsets.
 
@@ -83,17 +83,7 @@ Its values are generally interpreted as follows:
 
 This analysis helps determine whether the identified structures are consistent across algorithmic approaches.
 
-## 3.7. Cluster Profiling
-
-After clustering, the target variable `flourishing_all4` is used to examine the distribution of flourishing outcomes across clusters.
-
-The target is not included in the clustering feature matrix. It is used only during post-clustering analysis.
-
-For the selected candidate solution, cluster sizes and flourishing rates are summarized across folds. Feature associations are also examined to characterize the differences between clusters.
-
-These analyses are descriptive. They do not establish causal relationships between individual features and cluster membership or flourishing outcomes.
-
-## 3.8. Candidate Selection Strategy
+## 3.7. Cluster Profiling\n\nThe use of the target variable `flourishing_all4` differs between the full-feature and reduced-feature experiments. In the full-feature experiment, the target is excluded from the clustering feature matrix and is used only after clustering to describe flourishing rates across clusters.\n\nIn the reduced-feature experiments, MI, L1-LR, and RF feature selection procedures use the target labels from the corresponding training fold to rank or select features. The selected features are then passed to the clustering algorithms; the target variable itself is not directly included in the clustering feature matrix. Therefore, these reduced-feature experiments are target-guided rather than fully target-independent unsupervised analyses.\n\nFor candidate solutions, cluster sizes and flourishing rates are summarized across folds. Feature associations are also examined to characterize differences between clusters. These analyses are descriptive and do not establish causal relationships between individual features, cluster membership, or flourishing outcomes. The target-guided feature selection must be considered when interpreting differences in flourishing rates.\n\n## 3.8. Candidate Selection Strategy
 
 Candidate solutions are compared using their internal validation metrics across the five training folds.
 
